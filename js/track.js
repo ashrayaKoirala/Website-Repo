@@ -35,12 +35,12 @@ const STORY = [
   { key: .46, air: .58, neon: [.44, .50, .13, .92] }, { key: .11, air: .62, neon: [.10, .07, .13, .58] }, { key: .78, air: .68, neon: [.78, .72, .92, .13] }, { key: .33, air: .55, neon: [.30, .36, .90, .16] },
   { key: .02, air: .60, neon: [.01, .55, .99, .60] }, { key: .86, air: .60, neon: [.88, .14, .82, .50] }, { key: .60, air: .66, neon: [.62, .02, .58, .10] }, { key: .08, air: .80, neon: [.94, .08, .80, .04] } ];
 const A1 = 'Santa San Port Nova Neo Little Upper Saint Villa Monte Puerto East New Old Bay Lower'.split(' '), A2 = 'Luma Azura Veldra Miraz Kasumi Tavira Nerissa Solenne Havara Ondra Caligo Lisette Zafira Kyora Belmar Ember Ravenna Osaru Mirela Calypso Vermeil Noctis Amara Delphi Izumi Corvo Halcyon Marisol Oriel Sabine Tessaro Umbra Violetta Yumeno Zenith Arcadia Fenice Galatea Hoshi Indigo'.split(' ');
-let artB = []; const artBag = () => { if (!artB.length) artB = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => R() - .5); return artB.pop(); };
+let artB = []; const artBag = () => { if (!artB.length) artB = [0, 1, 2, 3, 5, 7, 2, 7].sort(() => R() - .5); return artB.pop(); };
 let lastStory = -1; const usedN = [];
 export function makeDNA(d) { let i = R() * STORY.length | 0; if (i === lastStory) i = (i + 1 + (R() * 5 | 0)) % STORY.length; lastStory = i; const q = STORY[i], j = rr(-.03, .03), n = q.neon.slice().sort(() => R() - .5), b = rr(.8, 1.25);
   let name; do name = (R() < .62 ? A1[R() * A1.length | 0] + ' ' : '') + A2[R() * A2.length | 0]; while (usedN.includes(name)); usedN.push(name); if (usedN.length > 40) usedN.shift();
   const mix = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11].sort(() => R() - .5).slice(0, 3 + (R() * 3 | 0));
-  return { i, name, seed: R(), key: q.key + j, gel: [...n, n[0]].map(h => hsv(h + rr(-.02, .02), rr(.86, .98), 1).map(c => Math.max(c, .03))), A: hsv(q.air + j, .72, .021 * b), B: hsv(q.key + j, .58, .070 * b), F: hsv(q.key + j * 2, .38, .029 * b), G: hsv(q.key + j, .66, .092 * b), fs: mix, tall: R() < .25 ? rr(1.35, 1.9) : rr(.75, 1.3), loud: rr(.6, 1.6), crown: rr(.1, .6), glass: R() < .3, sky: rr(.55, 1.5), neonSky: rr(.06, .45), tree: R() * 4 | 0, water: 0, art: d === 'vegas' ? [4, 6, 3, 4][R() * 4 | 0] : d === 'desert' ? [2, 3, 7, 4, 1][R() * 5 | 0] : artBag() }; }
+  return { i, name, seed: R(), key: q.key + j, gel: [...n, n[0]].map(h => hsv(h + rr(-.02, .02), rr(.86, .98), 1).map(c => Math.max(c, .03))), sod: R(), A: hsv(q.air + j, .66, .0050 * b), B: hsv(q.key + j, .62, .017 * b), F: hsv(q.air + j * 2, .34, .0058 * b), G: hsv(q.key + j, .62, .030 * b), fs: mix, tall: R() < .25 ? rr(1.35, 1.9) : rr(.75, 1.3), loud: rr(.6, 1.6), crown: rr(.1, .6), glass: R() < .3, sky: rr(.55, 1.5), neonSky: rr(.06, .45), tree: R() * 4 | 0, water: 0, art: d === 'vegas' ? [2, 5, 3, 1][R() * 4 | 0] : d === 'desert' ? [2, 3, 7, 7, 1][R() * 5 | 0] : artBag() }; }
 export const track = {
   i: 0, segs: [], cur: null, onSeg: null,
   reset() {
@@ -108,6 +108,7 @@ export const track = {
     let r = 1, g = .56, b = .2, tu = 0, br = 0, fo = 0, sk = 0;
     // gels: the left kerb carries this colour, the right kerb its mirror
     const G = c.d === 'desert' || c.d === 'forest' ? GEL[c.d] || GEL.x : c.dna ? c.dna.gel : GEL[c.d] || GEL.x, n = G.length, u = s / 230 + c.hue * 6 + 12, a = G[Math.floor(u) % n], b_ = G[(Math.floor(u) + 1) % n], f = Math.max(0, Math.min(1, (u % 1 - .6) / .4)), e = f * f * (3 - 2 * f); r = a[0] + (b_[0] - a[0]) * e; g = a[1] + (b_[1] - a[1]) * e; b = a[2] + (b_[2] - a[2]) * e;
+    if (c.dna && c.d !== 'desert' && c.d !== 'forest' && c.d !== 'tunnel' && c.d !== 'sky') { const q = c.dna.sod < .62 ? [1, .52, .19] : c.dna.sod < .84 ? [.98, .90, .74] : [.70, 1, .82], w = c.d === 'vegas' ? .22 : .12; r = q[0] * .92 + (r - q[0]) * w; g = q[1] * .92 + (g - q[1]) * w; b = q[2] * .92 + (b - q[2]) * w; }
     if (c.d === 'tunnel') tu = 1; else if (c.d === 'bridge' || c.d === 'shuto') { br = 1; } else if (c.d === 'desert') fo = 1; else if (c.d === 'forest') { r = r * .5 + .5; g = g * .4 + .30; b = b * .5 + .1; fo = 1; } else if (c.d === 'sky') sk = 1; if (this.gel) { const q = this.gel, l = Math.max(r, g, b); r = q[0] * l; g = q[1] * l; b = q[2] * l; }
     lamp[k * 3] = r; lamp[k * 3 + 1] = g; lamp[k * 3 + 2] = b;
     typ[k * 4] = tu; typ[k * 4 + 1] = br; typ[k * 4 + 2] = fo; typ[k * 4 + 3] = sk;

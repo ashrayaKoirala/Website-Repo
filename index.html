@@ -6,8 +6,9 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Almost Home"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#040606">
 <link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/hook.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<link rel="modulepreload" href="lib/three.module.min.js"><link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/shaders.js"><link rel="modulepreload" href="js/world.js"><link rel="modulepreload" href="js/track.js"><link rel="modulepreload" href="js/audio.js"><link rel="modulepreload" href="js/flow.js"><link rel="modulepreload" href="js/cars.js"><link rel="modulepreload" href="js/dragon.js"><link rel="modulepreload" href="js/sky.js"><link rel="modulepreload" href="js/skyline.js"><link rel="modulepreload" href="js/kit.js"><link rel="modulepreload" href="js/clutter.js"></head><body>
+<link rel="modulepreload" href="lib/three.module.min.js"><link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/words.js"><link rel="modulepreload" href="js/shaders.js"><link rel="modulepreload" href="js/world.js"><link rel="modulepreload" href="js/track.js"><link rel="modulepreload" href="js/audio.js"><link rel="modulepreload" href="js/flow.js"><link rel="modulepreload" href="js/dragon.js"><link rel="modulepreload" href="js/sky.js"><link rel="modulepreload" href="js/post.js"><link rel="modulepreload" href="js/rush.js"><link rel="modulepreload" href="js/rig.js"><link rel="modulepreload" href="js/acts.js"><link rel="modulepreload" href="js/bets.js"><link rel="modulepreload" href="js/stake.js"><link rel="modulepreload" href="js/trip.js"><link rel="modulepreload" href="js/board.js"><link rel="modulepreload" href="js/conductor.js"><link rel="modulepreload" href="js/hands.js"><link rel="modulepreload" href="js/stories.js"><link rel="modulepreload" href="js/vegas.js"><link rel="modulepreload" href="js/hook.js"><link rel="modulepreload" href="js/beams.js"><link rel="modulepreload" href="js/landmarks.js"><link rel="modulepreload" href="js/places.js"><link rel="modulepreload" href="js/wreck.js"><link rel="modulepreload" href="js/weather.js"><link rel="modulepreload" href="js/things_a.js"><link rel="modulepreload" href="js/things_b.js"><link rel="modulepreload" href="js/things_c.js"><link rel="modulepreload" href="js/things_s.js"><link rel="modulepreload" href="js/skyline.js"><link rel="modulepreload" href="js/kit.js"><link rel="modulepreload" href="js/clutter.js"><link rel="modulepreload" href="js/cars.js"><link rel="modulepreload" href="js/rigfx.js"><link rel="modulepreload" href="js/tripfx.js"><link rel="modulepreload" href="js/weatherfx.js"><link rel="modulepreload" href="js/things.js"><link rel="modulepreload" href="js/scenes.js"><link rel="modulepreload" href="js/crazy.js"><link rel="modulepreload" href="js/moves.js"></head><body>
 <div id="stage">
 <canvas id="c" aria-label="Night drive"></canvas>
 <p id="load">Loading</p>
@@ -15,7 +16,7 @@
 <main id="start" hidden>
   <h1>Almost Home</h1>
   <button id="go">Drive forever</button>
-  <button id="run">Score run</button>
+  <button id="run">Score run, one battery</button>
   <div id="pick"><button id="cp" aria-label="Previous car">‹</button><span id="cv"></span><button id="cx" aria-label="Next car">›</button></div>
   <button id="mus">Music: club set</button>
   <button id="fs">Full screen</button>
@@ -29,7 +30,7 @@
   <p id="msg" role="status"></p>
   <div id="top"><b id="score">0</b><span id="pot"></span><span id="trick"></span></div>
   <p id="now"></p>
-  <p id="hint"><span>Drag to steer</span><span>Hold to boost</span><span id="hl">Stay on the lit line</span></p>
+  <p id="hint"><span id="h1"><b></b><span>Drag to steer</span></span><span id="h2"><b></b><span>Hold to boost. Let go to bank</span></span></p>
   <p id="bat"></p><b id="spd">0</b><i id="line"></i>
   <button id="fsb" aria-label="Full screen"><i></i></button>
   <button id="pause" aria-label="Pause"><i></i><i></i></button>
@@ -41,7 +42,7 @@
 </section>
 
 <section id="menu" hidden>
-  <div><button id="resume">Keep driving</button><div id="setl"></div><button id="rep" hidden>Send speed report</button><button id="quit">Quit</button><claude-share></claude-share></div>
+  <div><button id="resume">Keep driving</button><div id="setl"></div><button id="more">More</button><button id="rep" hidden>Send speed report</button><button id="quit">Quit</button><claude-share></claude-share></div>
   <div><label for="file2">Add your own songs</label><input id="file2" type="file" accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" multiple><p id="sn">Any audio file on this device. The street moves to its beat.</p><button id="tap" hidden></button><ul id="list"></ul><p id="cred"></p></div>
 </section>
 

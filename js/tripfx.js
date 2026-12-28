@@ -1,0 +1,37 @@
+// The trip, where it touches the world. trip.js decides how far gone you are, this is what it looks like. Everything is behind uTk and costs one comparison when that is zero.
+// Two promises: nothing here ever moves or paints the road between the kerbs, and it is light on real walls, not paint on top of the picture.
+// uTa: breath, melt, wave, apart   uTb: hue amount, hue per metre, hue on the beat, picture   uTc: faces, spelling, tearing, slow clock   uTd: second picture, how much of it, the lung, the gap between beats   uTe, uTf: the two colours of this feeling, how much they pull, how far the walls step back
+export const TRIP_V = `
+uniform float uTk; uniform vec4 uTa,uTb,uTc,uTd;
+float ht_(float p){ p=fract(p*.1031); p*=p+33.33; return fract(p*(p+p)); }
+vec3 tw(vec3 p){ float ax=abs(p.x),m=smoothstep(9.,13.2,ax); if(m<=0.&&p.y<6.2) return p; m=max(m,smoothstep(6.2,9.,p.y)*.30)*uTk; float sg=p.x<0.?-1.:1.,y=max(p.y,0.),z=p.z,t=uTc.w,o=0.;
+  o+=uTa.x*(sin(uTd.z-z*.021+sg*.7)*1.25+.25)*smoothstep(0.,6.,y)*exp(-max(y-30.,0.)*.02); p.y+=m*uTa.x*sin(uTd.z-z*.021+sg*.7)*.030*y;
+  float d=.5+.5*sin(z*.62+2.*sin(z*.17+sg)); d*=d; p.y-=m*uTa.y*d*y*.17*(.75+.25*sin(t*.6+z*.05)); o+=uTa.y*d*min(y,24.)*.048;
+  o+=uTa.z*sin(y*.085-t*1.1+z*.018)*1.8*smoothstep(1.,12.,y); p.y+=m*uTa.z*sin(z*.05-t*1.4+sg)*.8*smoothstep(11.,15.,ax);
+  if(uTc.z>.001){ float q=ht_(floor(y*.7)*3.1+floor(uT*14.)*1.7+floor(z*.08)*5.3); o+=uTc.z*step(.80,q)*(q-.86)*16.; }
+  if(uTa.w>.001&&zA.z>-9e4&&abs(zA.x)<14.9&&zA.y>1.9){ float e=uTa.w*uTd.w*uTk; p.x-=sg*e*ht_(zA.z*7.13+zA.y*17.)*max(abs(zA.x)-9.7,0.)*.95; p.y+=e*(ht_(zA.z*19.)-.35)*2.6; p.z+=e*(ht_(zA.z*31.)-.5)*2.4; }
+  p.x-=sg*m*min(o,ax-9.); return p; }
+`;
+export const TRIP_F = `
+uniform float uTk; uniform vec4 uTa,uTb,uTc,uTd,uTe,uTf;
+vec3 tg(float i){ i=mod(i,3.); return i<.5?uShC[0]:i<1.5?uShC[1]:uShC[2]; } // tonight's three gels, wherever you are
+vec3 hr_(vec3 c,float a){ float s=sin(a),k=cos(a); return max(c*k+cross(vec3(.57735),c)*s+dot(c,vec3(.33333))*(1.-k),0.); }
+float tn(vec2 p){ return texture2D(uNoise,p).r; }
+// an eye thrown on a wall by a slide projector, looking where you are. q in metres from its middle
+vec3 eye_(vec2 q,vec2 lk,float bl,vec3 col){ q/=vec2(3.4,1.9)*1.15; float lid=(1.-q.x*q.x)*bl,o=smoothstep(.0,.12,lid-abs(q.y))*step(abs(q.x),1.); float ln=smoothstep(.10,.0,abs(abs(q.y)-lid))*step(abs(q.x),1.05)+smoothstep(.07,.0,abs(q.y-lid*1.0-.26*(1.-q.x*q.x)))*step(abs(q.x),.95)*.7; vec2 i=(q-lk)*vec2(1.8,1.); float r=length(i),an=atan(i.y,i.x); float ir=smoothstep(.62,.56,r)*smoothstep(.20,.27,r),pu=smoothstep(.27,.20,r); return vec3(1.,.95,.86)*(o*(1.-smoothstep(.66,.56,r))*(1.5-.8*q.x*q.x)+ln*1.3)+col*ir*o*(.6+1.6*tn(vec2(an*.7,r*.2)))*2.8; }
+// pictures made of light: 1 veins, 2 cracks, 3 oil lines, 4 mirrors, 5 skin, 6 mouths, 7 eyes
+vec3 tpic(float id,vec3 p,vec3 n){ float sd=p.x<0.?-1.:1.,fl=step(.6,n.y),t=uTc.w,b=uPh.x,pu=exp(-fract(b)*3.5); vec2 q=mix(vec2(p.z*sd,p.y),vec2(p.z,p.x),fl);
+  if(id<1.5){ float a=tn(q*.017+vec2(0.,t*.010)),v=abs(texture2D(uNoise,q*.040+a*.55+vec2(0.,t*.016)).g-.5); return (vec3(1.,.36,.05)*smoothstep(.085,.0,v)*.55+vec3(1.,.66,.24)*smoothstep(.022,.0,v)*1.1)*(.8+.5*pu)+vec3(1.,.30,.05)*.10*smoothstep(.4,.7,a); }
+  if(id<2.5){ float k=floor(b*2.),h=fract(k*.6180); float v=abs(texture2D(uNoise,q*.031+vec2(h,h*2.7)+.14*texture2D(uNoise,q*.10+h).rg).r-.5),g=exp(-fract(b*2.)*3.2); return (vec3(.45,.72,1.)*smoothstep(.06,.0,v)*.28+vec3(.9,.97,1.)*smoothstep(.011,.0,v)*2.6)*g+tg(k)*step(.93,fract(q.x*.031+h))*g*.8; }
+  if(id<3.5){ float a=tn(q*.013+t*.008),c=texture2D(uNoise,q*vec2(.019,.014)+a*.75-vec2(0.,t*.013)).g,f=c*11.-t*.42,l=abs(fract(f)-.5),w=clamp(fwidth(f)*1.2,.02,.5); vec3 h=mix(uTe.rgb,uTf.rgb,.5+.5*sin(c*11.+t*.3)); return mix(tg(floor(f)),h,.75)*(smoothstep(.16+w,.10-w,l)*1.1*(1.-w)+.10)*(.75+.5*pu); }
+  if(id<4.5){ vec2 c=vec2(mod(q.x,26.)-13.,mix(q.y-10.,q.y,fl)); float r=length(c),a=atan(c.y,c.x)+.15*sin(t*.4); a=abs(mod(a,1.0472)-.5236); vec2 k=r*vec2(cos(a),sin(a)); float g1=k.x*.34-b*.25,g2=k.y*.62+b*.125,w1=clamp(fwidth(k.x)*.5,.015,.5),l=smoothstep(.09+w1,.05,abs(fract(g1)-.5))+.8*smoothstep(.08+w1,.04,abs(fract(g2)-.5)); return tg(floor(g1))*l*1.25*exp(-r*.028)*(.6+.9*pu)+tg(floor(g1)+1.)*step(.5,fract(g1))*step(.5,fract(g2))*.22; }
+  if(id<5.5){ float s=.5+.5*sin(uTd.z-p.z*.021+sd*.7),a=texture2D(uNoise,q*.055).g,c=texture2D(uNoise,q*.19).b; float v=smoothstep(.05,.0,abs(tn(q*vec2(.05,.028)+a*.18)-.5)); return vec3(1.,.09,.05)*s*s*(.30+.7*a)*.62+vec3(1.,.22,.16)*v*(.25+.9*s)+vec3(1.,.5,.4)*smoothstep(.62,.75,c)*s*.10; }
+  if(id<6.5){ float rw=floor((q.y-1.)/8.5); vec2 c=vec2(mod(q.x+rw*6.,12.)-6.,mod(q.y-1.,8.5)-4.2)/vec2(3.6,2.4); float ce=floor((q.x+rw*6.)/12.),h=fract(sin(ce*12.9+rw*78.2)*437.5),op=.16+.62*abs(sin(b*1.5708+h*3.14))*step(.25,h)+.1; float x2=c.x*c.x,up=.30*x2-.10+op*(1.-x2)*.55,dn=.62*x2-.30-op*(1.-x2)*.9; float in_=smoothstep(.0,.08,up-c.y)*smoothstep(.0,.08,c.y-dn)*step(abs(c.x),1.),lip=(smoothstep(.17,.05,abs(c.y-up-.10*(1.-x2)))+smoothstep(.22,.06,abs(c.y-dn+.13*(1.-x2))))*smoothstep(1.12,.9,abs(c.x)); float tt=in_*(smoothstep(.34,.26,up-c.y)*.9+smoothstep(.22,.16,c.y-dn)*.7)*smoothstep(.04,.10,abs(fract(c.x*4.5)-.5)*.5+.02); return vec3(1.,.03,.06)*lip*3.4*(1.-in_)+vec3(1.,.95,.84)*tt*2.6+vec3(.7,.05,.05)*in_*.3; }
+  float rw=floor((q.y-.8)/7.); vec2 c=vec2(mod(q.x+rw*5.,10.)-5.,mod(q.y-.8,7.)-3.4); float ce=floor((q.x+rw*5.)/10.),h=fract(sin(ce*12.9+rw*78.2)*437.5); if(h>.80) return vec3(0.); float ez=(ce*10.+5.-rw*5.)*sd,dz=ez-uS; vec2 lk=vec2(clamp(-dz*sd*.030,-.42,.42),clamp((1.-p.y+c.y)*.03,-.30,.12)); float bl=smoothstep(.0,.10,abs(fract(t*.17+h*3.)-.5)-.015)*smoothstep(.0,.35,h*.6+uTk*.8-.2); return eye_(c,lk,max(bl,.03),mix(tg(floor(h*9.)),vec3(1.,.40,.05),.4))*(.85+.4*pu)*smoothstep(26.,14.,p.y); }
+// every lit surface passes here. The road does not: m is zero between the kerbs
+vec3 trip(vec3 c){ float m=max(smoothstep(8.6,11.5,abs(vR.x)),smoothstep(2.8,7.,vR.y)); float w_=sin(vD*uTb.y-uTc.w*.55+vR.y*.05); c=hr_(c,(uTb.x*w_+uTb.z*uBeat)*uTk*(.12+.88*m)); if(m<.01) return c; float l_=dot(c,vec3(.30,.55,.15)); c=mix(c,l_*mix(uTe.rgb,uTf.rgb,.5+.5*w_)*2.1,uTe.w*uTk*m*(1.-.45*smoothstep(1.2,3.5,l_))); if(vD>260.) return c; float k=uTk*m*exp(-max(vD-70.,0.)*.005); c*=1.-uTf.w*k; vec3 P=tpic(uTb.w,vR,vN); if(uTd.y>.01) P=mix(P,max(P*.7,tpic(uTd.x,vR,vN)),uTd.y); P*=1.-uDark; return c*(1.+P*k*4.2)+P*k*.085; }
+vec3 triph(vec3 c){ float m=max(smoothstep(8.6,11.5,abs(vR.x)),smoothstep(3.,7.,vR.y)),w_=sin(vD*uTb.y-uTc.w*.55+vR.y*.05); c=hr_(c,(uTb.x*w_+uTb.z*uBeat)*uTk*m); return mix(c,dot(c,vec3(.30,.55,.15))*mix(uTe.rgb,uTf.rgb,.5+.5*w_)*2.1,uTe.w*uTk*m*.6); }
+// somebody at the window. w: place in the pane, metres from its middle. x: how much of the room's light they leave, y: their own pale face
+vec2 face_(vec2 w,float h,vec2 to){ float s=1.+.55*fract(h*7.),mk=step(.55,fract(h*13.)); w/=s; vec2 hd=w-vec2(.10*sin(uTc.w*.5+h*40.)+to.x*.06,.22); float e=length(hd*vec2(1.25,.92)),head=smoothstep(.42,.38,e),sh=smoothstep(.06,-.02,w.y+.34+w.x*w.x*.55-.10); vec2 q=vec2(abs(hd.x)-.135,hd.y-.055); float soc=smoothstep(.115,.06,length(q*vec2(1.,1.25))),gl=smoothstep(.026,.010,length(vec2(abs(hd.x-to.x*.035)-.135,hd.y-.055-to.y*.02))),mo=smoothstep(.05,.02,length((hd-vec2(0.,-.20))*vec2(.75,1.6-1.1*fract(h*29.))));
+  return vec2(1.-max(head,sh)*mix(.97,.80,mk),mk*head*(1.-.93*max(soc,mo))*(.55+.45*smoothstep(.3,-.2,hd.x+hd.y*.3))+gl*1.8); }
+`;
