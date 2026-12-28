@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Almost Home</title>
+<meta name="claude:search" content="Almost Home is an endless 3D night-driving arcade racer for phones held sideways, and for desktop. You race real-looking cars home from the club through twelve neon districts, following a lit racing line through traffic while a club DJ set builds; fill the bar before the drop and the road opens up, with traffic to smash, fireworks and a new part of town. Drag to steer, hold to boost. Wet streets, ray-traced buildings, four original house and techno tracks, or your own songs.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Almost Home"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#040606">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head><body>
+<div id="stage">
+<canvas id="c" aria-label="Night drive"></canvas>
+<p id="load">Loading</p>
+
+<main id="start" hidden>
+  <h1>Almost Home</h1>
+  <button id="go">Drive forever</button>
+  <button id="run">Score run</button>
+  <div id="pick"><button id="cp" aria-label="Previous car">‹</button><span id="cv"></span><button id="cx" aria-label="Next car">›</button></div>
+  <button id="fs">Full screen</button>
+  <button id="sets">Songs and settings</button>
+  <p id="bs"></p>
+</main>
+
+<section id="hud" hidden>
+  <div id="zone"></div>
+  <p id="msg" role="status"></p>
+  <div id="top"><b id="score">0</b><span id="pot"></span><span id="trick"></span></div>
+  <p id="now"></p>
+  <p id="hint"><span>Drag to steer</span><span>Hold to boost</span><span id="hl">Stay on the lit line</span></p>
+  <p id="bat"></p><b id="spd">0</b><i id="line"></i>
+  <button id="fsb" aria-label="Full screen"><i></i></button>
+  <button id="pause" aria-label="Pause"><i></i><i></i></button>
+</section>
+
+<section id="over" hidden>
+  <p id="oh"></p><b id="os">0</b><p><span id="od"></span></p><p id="on"></p>
+  <button id="again">Again</button><button id="garage">Garage</button>
+</section>
+
+<section id="menu" hidden>
+  <div><button id="resume">Keep driving</button><div id="setl"></div><button id="rep" hidden>Send speed report</button><button id="quit">Quit</button><claude-share></claude-share></div>
+  <div><label for="file2">Add your own songs</label><input id="file2" type="file" accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" multiple><p id="sn">Any audio file on this device. The street moves to its beat.</p><ul id="list"></ul><p id="cred"></p></div>
+</section>
+
+<section id="full" hidden>
+  <div><h2 id="fh"></h2><p id="ft"></p>
+  <ol id="fl"><li>Copy the link and open it in Safari</li><li>Tap Share, then Add to Home Screen</li><li>Leave Open as Web App on, tap Add</li><li>Start the game from its icon</li></ol></div>
+  <div><button id="fcp">Copy link</button><p id="furl"></p><button id="fcl">Back</button></div>
+</section>
+</div>
+<div id="swipe" hidden><b id="sw1"></b><span>Safari hides its bars when you do</span><button id="swx">Skip</button></div>
+<script type="module" src="js/main.js"></script>
+</body></html>
