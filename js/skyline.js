@@ -32,10 +32,10 @@ vec3 tower(){ float d=length(vD),H=vI.x,sd=vI.y,y=vP.y; vec3 n=vN; float up=step
   vec3 md=normalize(vec3(.32,.36,-1.)); float fa=max(dot(n,md),0.); float side=.55+.45*step(0.,dot(n.xz,vec2(.6,-.8)));
   vec3 al=mix(vec3(.030,.034,.044),vec3(.055,.045,.038),h1(sd*13.)); vec3 c=al*(uSkyA*5.+uSkyB*2.2+vec3(.35,.42,.60)*fa*(.25+uMoonK))*side; c+=al*(uGlow*6.+uSkyB*3.+vec3(.20,.11,.05))*exp(-y/60.)*1.4;
   c+=pow(1.-abs(dot(n,normalize(vD))),3.)*uSkyB*.35*(1.-up); c+=w*(1.35*side+.15)*(1.-uDark*.96);
-  float k=h1(sd*41.),t=y/H; vec3 cc=k<.45?vec3(1.,.72,.38):k<.62?vec3(.85,.92,1.1):hu(sd*9.+uSpc.x); float cr=smoothstep(.80,1.,t)*step(h1(sd*5.),.62); if(vI.z<.5) cr*=.25; c+=cc*cr*cr*.62*(1.-uDark)*(.8+.35*up);
+  float k=h1(sd*41.),t=y/H; vec3 cc=k<.45?vec3(1.,.72,.38):k<.62?vec3(.85,.92,1.1):uShC[0]; float cr=smoothstep(.80,1.,t)*step(h1(sd*5.),.62); if(vI.z<.5) cr*=.25; c+=cc*cr*cr*.62*(1.-uDark)*(.8+.35*up);
   if(vI.z>1.5&&vI.z<4.5||vI.z>6.5) c+=cc*smoothstep(.90,.96,t)*.35*(1.-uDark);
-  if(k>.80&&vI.z>.5){ float ed=smoothstep(.485,.497,abs(vE.x)>.5?abs(vP.z)/max(vI.w,1.):abs(vP.x)/max(vI.w,1.)); vec3 lc=hu(sd*7.+uSpc.x*3.); c+=lc*ed*(1.4+uBeat)*(1.-uDark)*(1.-up); }
-  if(k>.60&&k<.80&&vI.z>.5){ float wv=.5+.5*sin(y*.035-uT*2.2+vD.x*.002+vD.z*.003); wv=pow(wv,4.); c+=hu(uSpc.x+.25*sin(uT*.13)+y*.0007)*wv*(.20+.40*uBeat)*(.4+.6*step(.5,fract(e.x/cw)))*(1.-up)*(1.-uDark); }
+  if(k>.80&&vI.z>.5){ float ed=smoothstep(.485,.497,abs(vE.x)>.5?abs(vP.z)/max(vI.w,1.):abs(vP.x)/max(vI.w,1.)); vec3 lc=h1(sd*7.)<.6?uShC[0]:vec3(1.,.60,.27); c+=lc*ed*(1.4+uBeat)*(1.-uDark)*(1.-up); }
+  if(k>.60&&k<.80&&vI.z>.5){ float wv=.5+.5*sin(y*.035-uT*2.2+vD.x*.002+vD.z*.003); wv=pow(wv,4.); c+=uShC[1]*wv*(.20+.40*uBeat)*(.4+.6*step(.5,fract(e.x/cw)))*(1.-up)*(1.-uDark); }
   if(uShq.w>.02){ float az=abs(atan(vD.x,-vD.z)),wv=fract(uPh.x*.25-az*.55-k*.12),on=exp(-wv*3.2)+.12; vec3 sc=k>.86?uShC[2]:uShC[1]; w*=.5; c=c*.8+sc*min(uShq.w,1.5)*on*(1.-up)*(1.-uDark)*(.10*exp(-y/70.)+.055+.5*smoothstep(.93,.99,t)*step(.5,vI.z)); }
   if(t>.985&&vI.x>110.) c+=vec3(2.4,.05,.03)*pow(.5+.5*sin(uT*2.6+sd*40.),6.);
   float el=clamp(vD.y/max(length(vD.xz),1.),0.,1.); vec3 hz=mix(uSkyB*1.3,uSkyA,smoothstep(0.,.5,el))+uGlow*exp(-el*7.)*1.15; float fg=1.-exp(-pow(max(d-420.,0.)/2300.,1.15)); fg=max(fg,exp(-max(y,0.)/20.)*.26*smoothstep(700.,2200.,d)); return mix(c,hz,clamp(fg,0.,.93)); }`;
@@ -54,4 +54,5 @@ export function plan(dna, d) { const C = Array.from({ length: 5 + (R() * 4 | 0) 
   for (const { geometry: g } of group.children) { const { n, k } = g.userData, A = g.attributes.iA.array, B = g.attributes.iB.array; for (let i = 0; i < n; i++) { let x, z, c = null, b = 0; if (k === 0 && R() < .72) { x = R() * L; z = R() * L; } else { c = C[R() * C.length | 0]; const a = R() * 6.283, r = c[2] * Math.sqrt(-Math.log(1 - R() * .97)) * .62; x = c[0] + Math.cos(a) * r; z = c[1] + Math.sin(a) * r; b = Math.exp(-((r / c[2]) ** 2) * 1.6) * c[3]; } x = ((x % L) + L) % L; z = ((z % L) + L) % L;
       const hide = i / n > want[k] ? 0 : 1; let H, W, D = 1; if (k === 0) { H = rr(16, 62) + b * 60; W = rr(34, 96); D = rr(26, 70); } else if (k === 6) { H = rr(260, 430); W = rr(90, 130); D = W; } else { H = (rr(70, 170) + b * rr(120, 300)) * (R() < .06 ? 1.35 : 1); W = rr(28, 54) * (k === 5 ? 1.5 : 1); D = k === 3 ? W : W * rr(.7, 1.15); } A.set([x, z, hide ? H : 0.001, W], i * 4); B.set([D, R(), k, R() < .6 ? (R() * 4 | 0) * 1.5708 + .2 : R() * 3.14], i * 4); } g.attributes.iA.needsUpdate = g.attributes.iB.needsUpdate = true; }
   spc.x = dna.key; tick = 0; }
+export function redo() { tick = 0; }
 export function reflect(ren) { if (tick++ % 40) return; const o = ren.getRenderTarget(), ac = ren.autoClear, cc = ren.getClearAlpha(); ren.setRenderTarget(RT); ren.setClearColor(0, 0); ren.autoClear = true; ren.render(flat, cam); ren.setRenderTarget(o); ren.autoClear = ac; ren.setClearColor(0, cc); }

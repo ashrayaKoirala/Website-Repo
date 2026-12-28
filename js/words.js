@@ -336,22 +336,22 @@ export const MORNING = {
 // MOVED[move] -> what the thing was doing, for the list
 export const MOVED = { drop: 'came down on a parachute', hail: 'fell like rain', roll: 'rolled past', tow: 'was being towed', spill: 'fell off a truck', cross: 'crossed the road', swing: 'swung from a crane', balloons: 'left by balloon', lob: 'was thrown over you', tower: 'stood in a tower', dominoes: 'fell like dominoes', honour: 'lined up to see you off', geyser: 'came up through the road', burst: 'came out of a window', orbit: 'circled you', conga: 'formed a line behind you', hats: 'sat on everyone\'s roof', skins: 'replaced the traffic', escort: 'drove next to you', overtake: 'overtook you', wheel: 'went round on a big wheel', juggle: 'was being juggled', pour: 'was poured off a roof', meteor: 'came from space', fight: 'was in a fight', dig: 'climbed out of the ground', platoon: 'marched', hopscotch: 'played hopscotch', float: 'floated over the roofs', holo: 'was a projection', parade: 'had a parade', flock: 'flew south', peek: 'looked round a building', monorail: 'took the train', ring: 'jumped through fire', heap: 'was in a heap', climb: 'climbed the building', bait: 'was left out for something', comets: 'went over, burning', queue: 'queued', carousel: 'rode the carousel' };
 export const CAME = { giant: 'Enormous', tiny: 'Tiny', gold: 'Gold', light: 'Made of light', burning: 'On fire', ghost: 'Not really there', neon: 'Neon', disco: 'Mirrored', chrome: 'Chrome', oil: 'Oily', ice: 'Frozen', shadow: 'A shadow', glitch: 'Glitching', swarm: 'Every single one', trio: 'In threes', slow: 'In slow motion', fast: 'In a hurry', beat: 'On the beat', chased: 'Chased by police' };
-// OWED[person] -> what you promised them last night, in order. hook.js knows how each is counted
+// OWED[person] -> what you promised them last night, in order. # is a number hook.js sets from how you really drive ('# times' becomes once, twice)
 export const OWED = {
-  groom: ['Drive until you find her. 8 km', 'Test the catering. Hit 4 things you can eat', 'Ask in 12 different cities', 'Get the ring to the drop. Not a scratch', 'Drive like the cake is on the bonnet. 12 km clean'],
-  sofa: ['Look where you are going. 20 close ones', 'Keep off his furniture. 4 km without a touch', 'Say hello to 25 big heavy things', 'Squeeze past 12 buses. He liked the bus', 'Stay awake for him. 60 km'],
-  cop: ['Lose him once. For the paperwork', 'Show his camera # km/h', 'Point out 10 people going the wrong way', 'Lose him 3 more times. He needs the exercise', 'He says wheels stay down. 25 seconds up'],
-  taxi: ['Scare 30 of his colleagues', 'The scenic route. 40 seconds sideways', 'Let him sleep. 6 km without a touch', 'Tip him. Bank 5,000 in one go', 'Drive his shift. 80 km'],
-  piano: ['Change lanes on the beat. 8 in a row', 'Stay for 4 drops', 'Hold a long note. 2 minutes on the boost', 'On the beat again. 16 in a row', 'Stay for 15 drops. She has more'],
-  goat: ['Count the animals for him. 8', 'Take the goat to 20 cities', 'Do not blink. Goats do not. 3 times', 'Count them again. 25', 'Keep his goat calm. 9 km without a touch'],
-  bride: ['If anyone asks, you were going #', 'Keep your foot down. 4 minutes, all told', 'Go under 5 cars. Cars fly now', 'Lose the photographer. 40 very close ones', 'Take her as far as it goes. 120 km'],
-  courier: ['Deliver 8 things. At speed', 'Deliver to 30 cities', 'Take 60 red lights. He takes them all', 'Deliver 40 things', 'Nothing broken this time. 14 km without a touch'],
-  dj: ['Do not leave before the drop. 3 of them', 'Chain 12 in a row. He is counting', 'Arrive at the drop without a scratch. 3 times', 'Take 150 red lights', 'Chain 30 in a row. He will stop the music'],
-  aunt: ['Drive nicely. 2 km without a touch', 'Wave at 15 people going the wrong way', 'See 4 of the big ones. She will want details', 'Drive nicely. 7 km', 'Bring photos. 40 of them'],
-  bouncer: ['Get in. 25 close ones, shoes on', 'Get thrown out. Fly for 12 seconds', 'He counts heads. 60 close ones', 'Roll the dice 6 times. He is not allowed', 'Not tonight. 20 km without a touch'],
-  astronaut: ['Leave the ground. 4 seconds, all told', 'Find 10 things that should not be there', 'Reach # km/h. It is not space yet', 'Leave the ground properly. 60 seconds', 'Go the distance. 240 km'],
-  fridge: ['Find 6 things you can eat', 'Mind the fridge. 3 km without a touch', 'Sideways, so the milk mixes. 90 seconds', 'Find 20 more things to eat', 'See 12 of the big ones'],
-  you: ['Beat yourself. One new best without a touch', 'Do not blink 6 times. You did not', 'Beat yourself 3 more times', 'Hit 60 things. You did', 'Make it to 40 drops'],
+  groom: ['Drive until you find her. # km', 'Test the catering. Hit # things you can eat', 'Ask in # different cities', 'Get the ring to the drop without a scratch. # times', 'Drive like the cake is on the bonnet. # km clean'],
+  sofa: ['Look where you are going. # close ones', 'Keep off his furniture. # km without a touch', 'Say hello to # big heavy things', 'Squeeze past # buses. He liked the bus', 'Stay awake for him. # km'],
+  cop: ['Lose him # times. For the paperwork', 'Show his camera # km/h', 'Point out # people going the wrong way', 'Lose him # times. He needs the exercise', 'He says wheels stay down. #s in the air'],
+  taxi: ['Scare # of his colleagues', 'The scenic route. #s sideways', 'Let him sleep. # km without a touch', 'Tip him. Bank # in one go', 'Drive his shift. # km'],
+  piano: ['Change lanes on the beat. # in a row', 'Stay for # drops', 'Hold a long note. #s on the boost', 'On the beat again. # in a row', 'Stay for # drops. She has more'],
+  goat: ['Count the animals for him. #', 'Take the goat to # cities', 'Do not blink # times. Goats do not', 'Count the animals again. #', 'Keep his goat calm. # km without a touch'],
+  bride: ['If anyone asks, you were going #', 'Keep your foot down. #s, all told', 'Go under # cars. Cars fly now', 'Lose the photographer. # very close ones', 'Take her as far as it goes. # km'],
+  courier: ['Deliver # things. At speed', 'Deliver to # cities', 'Take # red lights. He takes them all', 'Deliver # more things', 'Nothing broken this time. # km without a touch'],
+  dj: ['Do not leave before the drop. # of them', 'Chain # in a row. He is counting', 'Reach the drop without a scratch. # times', 'Take # red lights', 'Chain # in a row. He will stop the music'],
+  aunt: ['Drive nicely. # km without a touch', 'Wave at # people going the wrong way', 'See # of the big ones. She will want details', 'Drive nicely. # km this time', 'Bring photos. # of them'],
+  bouncer: ['Get in. # close ones, shoes on', 'Get thrown out. #s off the ground', 'He counts heads. # close ones', 'Roll the dice # times. He is not allowed', 'Not tonight. # km without a touch'],
+  astronaut: ['Leave the ground. #s, all told', 'Find # things that should not be there', 'Reach # km/h. It is not space yet', 'Leave the ground properly. #s', 'Go the distance. # km'],
+  fridge: ['Find # things you can eat', 'Mind the fridge. # km without a touch', 'Sideways, so the milk mixes. #s', 'Find # more things to eat', 'See # of the big ones'],
+  you: ['Beat your own clean run # times', 'Do not blink # times. You did not', 'Beat your own clean run # times. Again', 'Hit # things. You did', 'Make it to # drops'],
 };
 export const KEPT = ['You kept that one', 'That is one promise kept', 'Look at you', 'You actually did it', 'They will tell people', 'Nobody expected that'];
 

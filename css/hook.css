@@ -1,9 +1,9 @@
 /* Last night, promises, the list. Same type as everything else: white on black, one red, nothing boxed. */
 #hkr,#hkc{position:absolute;right:calc(28px + var(--sr));text-align:right;pointer-events:none;font-variant-numeric:tabular-nums}
-#hkr{bottom:calc(98px + var(--sb));max-width:46%;opacity:0;transition:opacity .4s;font-size:20px;font-weight:600;line-height:1.1}
-#hkr.in{opacity:1;transition:none;animation:hkin .16s ease-out}#hkr b{display:block;font-weight:700}#hkr.big b{font-size:31px;line-height:1.02;margin-top:2px;color:#ffd23a}
-#hkc{bottom:calc(68px + var(--sb));font-size:19px;font-weight:600;color:#c9c7bd}#hkc.rec{color:var(--red);font-weight:700}
-@keyframes hkin{from{transform:translateX(14px)}}
+#hkr{right:auto;left:calc(26px + var(--sl));top:calc(108px + var(--st));text-align:left;max-width:44%;opacity:0;font-size:24px;font-weight:600;line-height:1.1}
+#hkr.in{opacity:1;transition:none;animation:hkin .16s ease-out}#hkr b{display:block;font-weight:700}#hkr.big b{font-size:28px;line-height:1.05;color:#ffd23a}
+#hkc{display:none;bottom:calc(68px + var(--sb));font-size:19px;font-weight:600;color:#c9c7bd}#hkc.rec{color:var(--red);font-weight:700}
+@keyframes hkin{from{transform:translateX(-10px)}}
 #hkw{font-size:22px;font-weight:600;margin:-4px 0 6px}#hkw:empty{display:none}
 #hkm{position:absolute;right:calc(28px + var(--sr));top:calc(18px + var(--st));bottom:calc(16px + var(--sb));display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;pointer-events:none;text-shadow:0 0 12px #000c,0 1px 2px #000}
 #hkm button{pointer-events:auto}#hks{display:flex;gap:6px}#hks .ph{width:112px;height:84px}
@@ -26,6 +26,6 @@
 #hk .wd .no{height:.82em;background:#1b1d20;position:relative}#hk .wd .no i{position:absolute;left:8px;top:-.1em;margin:0;color:#55575a}
 #hk.photo{padding:0;overflow:hidden;background:#000}#hkf{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;touch-action:pan-x;scrollbar-width:none}#hkf::-webkit-scrollbar{display:none}
 #hkf figure{flex:none;width:100%;height:100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;padding-left:var(--sl)}
-#hkf img{height:100%;width:auto;max-width:64%;object-fit:cover;aspect-ratio:4/3;-webkit-touch-callout:default}
+#hkf img{height:100%;width:auto;max-width:64%;object-fit:cover;object-position:100% 100%;aspect-ratio:4/3;-webkit-touch-callout:default}
 #hkf figcaption{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 calc(26px + var(--sr)) calc(18px + var(--sb)) 24px}#hkf i{font-style:normal;color:#8f8e87;font-size:19px}#hkf b{font-size:31px;line-height:1.05;font-weight:700;margin:6px 0 8px}#hkf button{min-height:44px;font-size:21px;font-weight:600}#hkf .x{color:#8f8e87}
 @media(prefers-reduced-motion:reduce){#hkr.in{animation:none}}

@@ -26,9 +26,11 @@ const bump = t => t <= 0 || t >= 1 ? 0 : Math.sin(Math.PI * t) ** 2 * 2;      //
 const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
 
 // the colours that hang over each district
-const GEL = { x: [[1, .03, .42], [1, .30, .02], [.45, .05, 1], [1, .06, .10], [.02, .85, 1], [1, .03, .55]], coast: [[1, .16, .42], [.04, .80, .88], [1, .42, .16], [.95, .10, .75]], vegas: [[1, .58, .14], [1, .06, .24], [1, .66, .22], [.62, .08, 1]], oldtown: [[1, .52, .15], [1, .40, .10], [1, .60, .24]], docks: [[1, .40, .06], [1, .46, .10], [.30, .75, 1], [1, .36, .05]], shuto: [[.28, .55, 1], [.10, .90, 1], [1, .45, .10], [.30, .50, 1], [1, .05, .45]], desert: [[.045, .05, .085]] };
+const GEL = { x: [[1, .27, .01], [1, .60, .27], [1, .012, .006], [1, .25, .01]], coast: [[1, .60, .27], [0, .36, .33], [1, .25, .01]], vegas: [[1, .60, .27], [1, .012, .006], [1, .25, .01], [1, .60, .27]], oldtown: [[1, .52, .15], [1, .40, .10], [1, .60, .24]], docks: [[1, .27, .01], [1, .36, .05], [.70, .85, 1], [1, .27, .01]], shuto: [[.70, .85, 1], [0, .055, .80], [1, .25, .01], [.70, .85, 1]], desert: [[.055, .052, .060]] };
+// the hues a real gel book has: red, amber, green, sea green, deep blue. anything between them is pulled to the nearest
+const gelHue = h => { h = ((h % 1) + 1) % 1; return h < .13 ? h : h < .25 ? .11 : h < .43 ? .38 : h < .52 ? .48 : h < .69 ? .625 : h > .97 ? h : .005; };
 // ---------- a city's DNA. Every stretch of road gets one: a colour story, a mix of architecture, how tall, how loud, what grows there, a skyline and a name. No two nights build the same place.
-const hsv = (h, s, v) => { h = ((h % 1) + 1) % 1 * 6; const f = h % 1, q = [[1, f, 0], [1 - f, 1, 0], [0, 1, f], [0, 1 - f, 1], [f, 0, 1], [1, 0, 1 - f]][h | 0]; return q.map(c => v * (1 - s + s * c)); };
+const hsv = (h, s, v) => { h = gelHue(h) * 6; const f = h % 1, q = [[1, f, 0], [1 - f, 1, 0], [0, 1, f], [0, 1 - f, 1], [f, 0, 1], [1, 0, 1 - f]][h | 0]; return q.map(c => v * (1 - s + s * c)); };
 // key = the horizon, air = the sky overhead, neon = what hangs over the street
 const STORY = [
   { key: .90, air: .70, neon: [.92, .52, .85, .02] }, { key: .04, air: .66, neon: [.05, .90, .10, .55] }, { key: .55, air: .62, neon: [.52, .60, .88, .48] }, { key: .97, air: .75, neon: [.98, .02, .94, .08] },

@@ -4,25 +4,26 @@
 import * as THREE from 'three';
 import * as W from './world.js';
 import * as PP from './post.js';
-import * as SKL from './skyline.js';
+import { D as SKYD } from './sky.js';
 const U = W.U, R = Math.random, rr = (a, b) => a + R() * (b - a), pick = a => a[R() * a.length | 0], cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ss = t => { t = cl(t); return t * t * (3 - 2 * t); }, PI = Math.PI;
+// colours: the brief's gels and nothing else. amber (1,.25,.01), bulb (1,.6,.27), red (1,.006,.004), rust (.55,.1,0), blue (0,.055,.8), sea green (0,.36,.33), green (.015,.46,.11), steel white (.7,.85,1)
 // a: breath melt wave apart   h: hue amount (a hair: twist the shapes, not the palette), per metre, on the beat   c: its two colours, how hard they pull, how far the walls step back   p: which picture   f: faces s: spelling j: tearing   m: mirrors  af: afterimage  w: the road breathes  tw: it twists  g: grade  sat   sky: what the weather does
 export const FEEL = {
-  warm:    { a: [.75, .95, .35, 0],   h: [.10, .012, .05], c: [1, .45, .10, .50, 1, .15, .04, .30], p: 1, f: .20, s: .30, j: 0,   m: .16, af: .95, w: .30, tw: 0,   g: [1.10, .99, .86], sat: .06, slow: .7,  sky: { cloud: .5 } },
-  sharp:   { a: [.15, .0, .20, .35],  h: [.04, .021, .06], c: [.30, .62, 1, .58, .80, .93, 1, .45], p: 2, f: .15, s: .75, j: 1,   m: .22, af: .35, w: .12, tw: 0,   g: [.94, 1.0, 1.10], sat: .10, slow: 1.5, sky: { cloud: .7 } },
-  liquid:  { a: [.45, 1.0, 1.0, 0],   h: [.08, .013, .04], c: [.03, .62, .50, .66, .06, .16, .75, .40], p: 3, f: .10, s: .45, j: 0,   m: .20, af: .80, w: .55, tw: .10, g: [.98, 1.02, 1.03], sat: .12, slow: 1,   sky: { aur: .9, cloud: .15, stars: .6 } },
-  mirrors: { a: [.20, .0, .25, 1.0],  h: [.06, .017, .05], c: [1, .86, .70, .50, .30, .48, .80, .60], p: 4, f: .10, s: .55, j: .1,  m: .35, af: .55, w: .15, tw: .22, g: [1.0, .98, 1.06],  sat: .10, slow: 1,   sky: { stars: .8, cloud: .2 } },
-  lungs:   { a: [1.35, .25, .15, 0],  h: [.04, .010, .04], c: [1, .11, .05, .62, .50, .03, .10, .35], p: 5, f: .35, s: .20, j: 0,   m: .14, af: .75, w: .45, tw: 0,   g: [1.12, .93, .92], sat: .04, slow: .8,  sky: { cloud: .6 } },
-  funny:   { a: [.55, .15, .70, .55], h: [.06, .014, .05], c: [1, .60, .12, .52, .90, .10, .03, .66], p: 6, f: .60, s: .90, j: .15, m: .24, af: .50, w: .40, tw: .12, g: [1.07, 1.0, .93],  sat: .10, slow: 1.3, sky: { moon: .9, cloud: .1 } },
-  watched: { a: [.60, .20, .20, 0],   h: [.05, .012, .03], c: [.62, .72, .58, .62, 1, .74, .40, .70], p: 7, f: 1.0, s: .65, j: .12, m: .18, af: .65, w: .15, tw: 0,   g: [1.0, .97, .93],   sat: -.12, slow: .8, sky: { moon: 1, cloud: .3 } } };
+  warm:    { a: [.75, .95, .35, 0],   h: [0, .012, 0], c: [1, .60, .27, .50, 1, .25, .01, .30], p: 1, f: .20, s: .30, j: 0,   m: .16, af: .95, w: .30, tw: 0,   g: [1.10, .99, .86], sat: .06, slow: .7,  sky: { cloud: .5 } },
+  sharp:   { a: [.15, .0, .20, .35],  h: [0, .021, 0], c: [.70, .85, 1, .62, .10, .20, .80, .45], p: 2, f: .15, s: .75, j: 1,   m: .22, af: .35, w: .12, tw: 0,   g: [.94, 1.0, 1.10], sat: .10, slow: 1.5, sky: { cloud: .7 } },
+  liquid:  { a: [.45, 1.0, 1.0, 0],   h: [0, .013, 0], c: [0, .36, .33, .66, 0, .055, .80, .40], p: 3, f: .10, s: .45, j: 0,   m: .20, af: .80, w: .55, tw: .10, g: [.98, 1.02, 1.03], sat: .12, slow: 1,   sky: { cloud: .6, stars: .3 } },
+  mirrors: { a: [.20, .0, .25, 1.0],  h: [0, .017, 0], c: [1, .60, .27, .50, .70, .85, 1, .60], p: 4, f: .10, s: .55, j: .1,  m: .35, af: .55, w: .15, tw: .22, g: [1.0, 1.0, 1.0],  sat: .10, slow: 1,   sky: { stars: .5, cloud: .5 } },
+  lungs:   { a: [1.35, .25, .15, 0],  h: [0, .010, 0], c: [1, .02, .008, .62, .55, .10, 0, .35], p: 5, f: .35, s: .20, j: 0,   m: .14, af: .75, w: .45, tw: 0,   g: [1.10, .97, .93], sat: .04, slow: .8,  sky: { cloud: .6 } },
+  funny:   { a: [.55, .15, .70, .55], h: [0, .014, 0], c: [1, .60, .27, .52, 1, .02, .008, .66], p: 6, f: .60, s: .90, j: .15, m: .24, af: .50, w: .40, tw: .12, g: [1.07, 1.0, .93],  sat: .10, slow: 1.3, sky: { moon: .9, cloud: .4 } },
+  watched: { a: [.60, .20, .20, 0],   h: [0, .012, 0], c: [.10, .42, .20, .58, 1, .60, .27, .70], p: 7, f: 1.0, s: .65, j: .12, m: .18, af: .65, w: .15, tw: 0,   g: [1.0, .97, .93],   sat: -.12, slow: .8, sky: { moon: 1, cloud: .45 } } };
 export const T = { k: 0, hang: 0, lvl: 0, n: 0, feel: 'warm', then: null, mixed: 0, wave: 0, twist: 0, after: 0, wall: 0, beat: 0, clock: 0, hush: 0, hurt: 0, sky: null, skyK: 0, kick: 0, force: null };
-let C_ = null, bag = [], kind = '', P = null, lung = 0, tall = null, flat = null, ph0 = 0, morn = null, reduce = false; const cur = { a: [0, 0, 0, 0], h: [0, 0, 0], c: [1, 1, 1, 0, 1, 1, 1, 0], f: 0, s: 0, j: 0, m: 0, af: 0, w: 0, tw: 0, g: [1, 1, 1], sat: 0, slow: 1 };
-export function init(c) { C_ = c; reduce = matchMedia('(prefers-reduced-motion:reduce)').matches; walls(); }
+let C_ = null, bag = [], kind = '', P = null, lung = 0, tall = null, flat = null, ph0 = 0, morn = null, reduce = false, soft = false; const cur = { a: [0, 0, 0, 0], h: [0, 0, 0], c: [1, 1, 1, 0, 1, 1, 1, 0], f: 0, s: 0, j: 0, m: 0, af: 0, w: 0, tw: 0, g: [1, 1, 1], sat: 0, slow: 1 };
+export function init(c) { C_ = c; soft = matchMedia('(prefers-reduced-motion:reduce)').matches; walls(); }
 export function reset() { Object.assign(T, { k: 0, hang: 0, lvl: 0, n: 0, feel: pick(['warm', 'lungs']), then: null, mixed: 0, kick: 0, hurt: 0, hush: 0, wave: 0, twist: 0, after: 0 }); bag = [T.feel]; kind = ''; P = null; morning(false); }
 function deal() { const L = Object.keys(FEEL); let c = L.filter(k => !bag.includes(k)); if (!c.length) { bag = bag.slice(-2); c = L.filter(k => !bag.includes(k)); } const k = pick(c); bag.push(k); return k; }
 const blend = (o, a, b, m) => { const l = (x, y) => m > 0 && b ? Math.max(x, 0) + (y - x) * m * .5 : x; for (const k in o) { const x = a[k], y = b ? b[k] : x; if (Array.isArray(o[k])) for (let i = 0; i < o[k].length; i++) o[k][i] = l(x[i], y[i]); else o[k] = l(x, y); } };
 // ---- once a frame, before anything is placed
-export function tick(rdt) { if (!C_) return; const { G, flow, DJ, RG, DR, AC, opt } = C_, play = G.mode === 'play', p = DJ.cur(), kd = flow.kind || 'g1', u = p ? cl((DJ.now() - p.t0) / (p.t1 - p.t0)) : 0, now = T.beat = RG.S.beat;
+export function tick(rdt) { if (!C_) return; reduce = soft || !!C_.opt.low; const { G, flow, DJ, RG, DR, AC, opt } = C_, play = G.mode === 'play', p = DJ.cur(), kd = flow.kind || 'g1', u = p ? cl((DJ.now() - p.t0) / (p.t1 - p.t0)) : 0, now = T.beat = RG.S.beat;
   if (play && p && p !== P) { const was = kind; P = p; kind = kd; if (kd === 'br') { T.n++; T.last = T.lvl; } if (was === 'br' && kd !== 'br') { T.feel = deal(); T.then = T.n >= 2 ? pick(Object.keys(FEEL).filter(k => k !== T.feel)) : null; } if (kd === 'd1') { T.kick = 1; } }
   if (T.force) { T.feel = T.force; T.then = null; }
   // how deep this one goes: how drunk you are, and how many of these you have had tonight
@@ -39,11 +40,12 @@ export function tick(rdt) { if (!C_) return; const { G, flow, DJ, RG, DR, AC, op
 export function sky(t) { if (T.skyK > 0 && T.sky) for (const n in T.sky) t[n] = mix(t[n] ?? 0, n === 'cloud' && t.rain > .5 ? t[n] : T.sky[n], T.skyK * .8); if (T.hang > .01) { t.moon *= 1 - T.hang; t.aur *= 1 - T.hang; t.lampK *= 1 - .45 * T.hang; t.rain *= 1 - .7 * T.hang; } }
 // ---- once a frame, after everything is placed
 export function apply(rdt) { if (!C_) return; const k = T.k, h = T.hang, s = cur, v = T.wall, b = T.beat, f = b - Math.floor(b), tall_ = v > .03 && !reduce;
+  SKYD.uArtK.value = Math.min(SKYD.uArtK.value, .42 * (1 - .68 * k) * (1 - .8 * h)); // the further gone, the blacker the sky: the street does the talking
   U.uTk.value = k; if (k > 0) { const w = k > .001 ? v / k : 0; U.uTa.value.set(s.a[0] * w, s.a[1] * w * (.55 + .45 * k), s.a[2] * w, s.a[3] * w); U.uTb.value.set(s.h[0] * 1.5, s.h[1], s.h[2] * (reduce ? .3 : 1), FEEL[T.feel].p); U.uTe.value.set(s.c[0], s.c[1], s.c[2], s.c[3]); U.uTf.value.set(s.c[4], s.c[5], s.c[6], s.c[7]); U.uTc.value.set(s.f, s.s, s.j * w * k, T.clock); U.uTd.value.set(T.then ? FEEL[T.then].p : 0, T.then ? T.mixed * (.5 + .5 * Math.sin(b * PI / 16)) : 0, lung, ss(f * 1.25) * (f > .93 ? (1 - f) / .07 : 1)); }
   if (tall_) walls(); const g = W.bld.mesh; if (tall && g.geometry !== (tall_ ? tall : flat)) g.geometry = tall_ ? tall : flat; if (tall_) tall.instanceCount = flat.instanceCount;
   const t = U.uGt.value, gr = U.uGr.value; if (k > 0) { t.x *= mix(1, s.g[0], k); t.y *= mix(1, s.g[1], k); t.z *= mix(1, s.g[2], k); gr.y *= 1 + s.sat * k; }
   if (h > 0) { const q = 1 - h; U.uShq.value.w *= .22 + .78 * q; if (U.uPh.value.w > 0) U.uPh.value.w *= q; const a = U.uAmb.value, c = U.uFogC.value; a.r += .0050 * h; a.g += .0105 * h; a.b += .0190 * h; c.r = mix(c.r, .008, h * .6); c.g = mix(c.g, .017, h * .6); c.b = mix(c.b, .032, h * .6); t.x *= mix(1, .82, h); t.y *= mix(1, .97, h); t.z *= mix(1, 1.17, h); gr.y *= 1 - .50 * h; gr.x *= 1 + .10 * h + .16 * T.hurt; U.uGs.value.z += .25 * h + .35 * T.hurt; }
-  PP.zz.w = reduce ? 0 : Math.min(.16, s.m * k * (.85 + .3 * Math.sin(b * PI / 8)) + T.kick * .10 * k); PP.zy.w = h; if (!reduce) U.uWarp.value = Math.max(U.uWarp.value, k * .75 * (s.a[2] + .35)) + .25 * h; if (morn) hear(); }
+  PP.zz.w = reduce ? 0 : Math.min(.16, s.m * k * (.85 + .3 * Math.sin(b * PI / 8)) + T.kick * .10 * k); PP.zy.w = h; if (!reduce) U.uWarp.value = Math.max(U.uWarp.value, k * .5 * (s.a[2] + .35)) + .25 * h; if (morn) hear(); }
 // walls that can bend: the same buildings with more corners, only while they need them
 function walls() { if (tall) return; const src = W.bld.g; flat = W.bld.mesh.geometry; const b = new THREE.BoxGeometry(1, 1, 1, 1, 5, 4); b.translate(0, .5, 0); tall = new THREE.InstancedBufferGeometry(); tall.setAttribute('position', b.attributes.position); tall.setAttribute('normal', b.attributes.normal); tall.setAttribute('aE', new THREE.BufferAttribute(new Float32Array(b.attributes.position.count), 1)); for (const k of ['iA', 'iB', 'iC']) tall.setAttribute(k, src.attributes[k]); tall.setIndex(b.index); tall.instanceCount = flat.instanceCount; }
 // ---- the morning, for the ears: a tone that is not there, a few birds that are, one phone

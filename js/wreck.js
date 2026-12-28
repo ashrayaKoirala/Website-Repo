@@ -9,7 +9,7 @@ import * as TH from './things.js';
 import { grab } from './clutter.js';
 const R = Math.random, rr = (a, b) => a + R() * (b - a), cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), pick = a => a[R() * a.length | 0], sg = v => v < 0 ? -1 : 1;
 let c_ = null; const GR = 15;
-export const my = { d: [0, 0, 0, 0, 0], g: [0, 0, 0, 0, 0], m: 0, k: 1, heal: 0, steam: 0, tink: 0 }; // your own car. k: the packed number for the shader
+export const my = { d: [0, 0, 0, 0, 0], g: [0, 0, 0, 0, 0], m: 0, k: 1, heal: 0, calm: 0, steam: 0, tink: 0 }; // your own car. k: the packed number for the shader
 export const st = { n: 0, grind: 0, gx: 0, gz: 0, parts: 0, kit: 0 };
 
 // ---------- the parts, modelled ----------
@@ -147,10 +147,10 @@ export function jet(x, s, pop) { if (jets.length > 3) jets.shift(); jets.push({ 
 // ---------- your own car remembers, but it stays beautiful ----------
 // d: what it has been through, 0..1 a side. g: what you see of it. A touch leaves scratches; metal only moves after real crashes, softly, and never the roof
 const worn = v => v < .10 ? 0 : .067 + .34 * ((v - .10) / .9) ** 1.5; const show = () => { for (let i = 0; i < 4; i++) my.g[i] = worn(my.d[i]); my.g[4] = 0; my.k = pack(1, my.g, 0); };
-export function mine(i, a) { if (i > 3) return; my.d[i] = Math.min(1, my.d[i] + a); my.heal = 0; show(); }
-export function crash(c, dx, v0) { const G = c_.G, o = c && c.big ? 1.3 : 1, e = -sg(dx); st.v0 = v0; st.vt = G.t; mine(0, .28 * o); mine(1, .22 * o); mine(dx > 0 ? 2 : 3, .20); const col = packCol(c_.car(), c_.col());
+export function mine(i, a) { if (i > 3) return; my.d[i] = Math.min(1, my.d[i] + a); my.heal = 0; my.calm = 0; show(); }
+export function crash(c, dx, v0) { const G = c_.G, o = c && c.big ? 1.3 : 1, e = -sg(dx); st.v0 = v0; st.vt = G.t; mine(0, .60 * o); mine(1, .68 * o); mine(dx > 0 ? 2 : 3, .62); const col = packCol(c_.car(), c_.col()); // it heals in seconds, so it may show
   spark(G.px + e * .4, .7, G.S + 2.2, 34, 20, v0); flash(G.px, 1.2, G.S + 3, 30); glass(G.px + e * .5, 1, G.S + 1.8, v0, 3); if (o > 1 || my.d[0] > .5) part('w_bumper', G.px, .5, G.S + 2.4, rr(-5, 5), rr(5, 8), v0 * rr(1, 1.12), col); }
-export function scrape(c, dx) { const e = -sg(dx || 1), G = c_.G; mine(e < 0 ? 2 : 3, .07); dent(c, (Math.cos(c.yaw) > 0) === (e < 0) ? 3 : 2, .4); for (let i = 0; i < 4; i++) spark(G.px + e * .98, .55, G.S - 1.6 + i, 6, 9, G.v * .9); }
+export function scrape(c, dx) { const e = -sg(dx || 1), G = c_.G; mine(e < 0 ? 2 : 3, .14); dent(c, (Math.cos(c.yaw) > 0) === (e < 0) ? 3 : 2, .4); for (let i = 0; i < 4; i++) spark(G.px + e * .98, .55, G.S - 1.6 + i, 6, 9, G.v * .9); }
 export const heal = () => { my.heal = my.heal || .01; };
 export function reset() { my.d.fill(0); my.g.fill(0); my.m = 0; my.k = 1; my.heal = 0; my.steam = 0; for (const p of PT) p.on = 0; for (const p of KP) p.on = 0; jets.length = 0; st.grind = 0; }
 
@@ -159,8 +159,9 @@ export function init(c) { c_ = c; TH.register(PARTS); for (const k in PARTS) TH.
 let kind_ = '';
 export function update(dt, rdt) { const { G, flow, SFX, part: P } = c_; st.w = st.w_ || 0; st.w_ = 0; st.n = 0;
   if (flow.kind !== kind_) { kind_ = flow.kind; if (kind_ === 'br' && my.k > 1) heal(); }
-  // the break: the night hands you your car back, panel by panel, on the beat
-  if (my.heal) { my.heal += dt; if (my.heal > .5) { let i = 0; for (let j = 1; j < 5; j++) if (my.d[j] > my.d[i]) i = j; if (my.d[i] > .02) { my.d[i] = 0; my.heal = .01; SFX.thud(.6, i === 2 ? -1 : i === 3 ? 1 : 0, -.6, 5); } else { my.d.fill(0); my.heal = 0; my.steam = 0; } show(); } }
+  // the night hands you your car back: three quiet seconds after the last knock the metal eases out again, one side after the other
+  if (my.d[0] + my.d[1] + my.d[2] + my.d[3] > 0 && !my.heal && (my.calm += dt) > 2.6) my.heal = 1;
+  if (my.heal) { let i = 0; for (let j = 1; j < 4; j++) if (my.d[j] > my.d[i]) i = j; if (my.d[i] > 0) { if (my.heal !== i + 2) { my.heal = i + 2; SFX.thud(.5, i === 2 ? -1 : i === 3 ? 1 : 0, -.6, 4); } my.d[i] = Math.max(0, my.d[i] - dt * 2.4); if (my.d[i] < .1) { my.d[i] = 0; my.heal = 1; } } else { my.heal = 0; my.steam = 0; } show(); }
   if (my.d[0] > .75 && G.mode === 'play' && R() < dt * 7) P(G.px + rr(-.4, .4), .85 + (G.y || 0), G.S + 1.7, rr(-.4, .4) - G.vx * .05, rr(.8, 1.8), G.v * .86, rr(.3, .55), rr(.4, .8), .30, .31, .33, .30, 1, 1, -1);
   if (SFX.grind) SFX.grind(st.grind, st.gx, st.gz); st.grind *= Math.exp(-rdt * 9); let n = 0; my.tink -= dt; const lim = wall(c_.track.segAt(G.S + 40).d);
   for (let i = 0; i < NP; i++) { const p = PT[i]; if (!p.on) continue; const d = p.s - G.S; if (d < -26 || d > 420) { p.on = 0; continue; } n++; p.t += dt; if (p.z) continue; const K = p.k, sc = p.sc; VX = p.vx; VY = p.vy - K.g * dt; VZ = -p.vs; WX = p.wx; WY = p.wy; WZ = p.wz; p.x += VX * dt; p.y += VY * dt; p.s -= VZ * dt; TH.spin(p.q, WX, WY, WZ, dt); axes(p.q); iX = K.ix; iY = K.iy; iZ = K.iz; let rx, ry, rz;

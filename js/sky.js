@@ -51,6 +51,7 @@ const cu = { uNoise: U.uNoise, uWea: { value: tex }, uSd: { value: new THREE.Vec
 const au = { uNoise: U.uNoise, uWea: cu.uWea, uSd: cu.uSd, uCa: col(), uCb: col(), uCc: col(), uArt: { value: new THREE.Vector4(0, .3, 0, 0) }, uLn: { value: Array.from({ length: 40 }, () => new THREE.Vector4(99, 0, 0, 0)) } };
 const sc = mk(CLOUD, cu), sa = mk(ART, au), cam = new THREE.Camera();
 export const D = { uC0: { value: C[0].texture }, uC1: { value: C[1].texture }, uCk: { value: 0 }, uA0: { value: P[0].texture }, uA1: { value: P[1].texture }, uAk: { value: 1 }, uArtK: { value: 1 } };
+export function redo() { first = true; last = null; ax = -1; } // the chip lost everything it had painted
 let ci = 2, cx = 0, a0 = 0, a1 = 1, ax = -1, first = true, last = null; const CS = 24, AS = 16;
 const strip = (ren, r, s, i, n) => { const w = r.width / n; r.scissor.set(Math.floor(i * w), 0, Math.ceil(w), r.height); r.viewport.set(0, 0, r.width, r.height); ren.setRenderTarget(r); ren.render(s, cam); };
 // little drawings made of stars
