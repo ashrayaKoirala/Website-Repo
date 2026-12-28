@@ -3,10 +3,10 @@ import * as THREE from 'three';
 import * as S from './shaders.js';
 import { Inst, mat, root, DS2 } from './world.js';
 export const GARAGE = [
-  { id: 'rev', name: 'Revuelto', km: 0, col: [.016, .017, .021] },
-  { id: 'gt', name: 'Concept GT', km: 4, col: [.030, .030, .040] },
+  { id: 'rev', name: 'Revuelto', km: 0, col: [.86, .20, .006] },
+  { id: 'gt', name: 'Concept GT', km: 4, col: [.02, .30, .62] },
   { id: 'r34', name: 'Skyline GT-R R34', km: 0, col: [.40, .42, .42] }, { id: 'ae86', name: 'AE86 Trueno', km: 0, col: [.72, .72, .70] }, { id: 'rx7', name: 'RX-7 FD', km: 8, col: [.80, .42, .01] },
-  { id: 's14', name: 'Silvia S14', km: 20, col: [.42, .43, .45] }, { id: 'p930', name: '911 Turbo', km: 40, col: [.012, .012, .014] }, { id: 'nsx', name: 'NSX', km: 70, col: [.62, .015, .012] }, { id: 'challenger', name: 'Challenger SRT', km: 110, col: [.055, .006, .19] } ];
+  { id: 's14', name: 'Silvia S14', km: 20, col: [.10, .42, .40] }, { id: 'p930', name: '911 Turbo', km: 40, col: [.03, .26, .10] }, { id: 'nsx', name: 'NSX', km: 70, col: [.62, .015, .012] }, { id: 'challenger', name: 'Challenger SRT', km: 110, col: [.20, .02, .52] } ];
 export const TRAFFIC = ['crown', 'crownvic', 'prius', 'civic', 'gclass', 'hiace', 'model3', 'erga', 'elf'];
 export const FAR = { crown: 'sedan', crownvic: 'sedan', prius: 'sedan', civic: 'sedan', model3: 'sedan', gclass: 'suv', hiace: 'suv', erga: 'bus', elf: 'truck' };
 export const real = {}, wheels = {}, ghost = { value: 0 };
@@ -15,7 +15,7 @@ function geo(m) { const g = new THREE.BufferGeometry(); g.setAttribute('position
 const white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true;
 export async function loadCar(id, cap) {
   if (real[id]) return real[id]; const j = await (await fetch(`assets/${id}.json`)).json(); let tex = white;
-  if (j.tex) { tex = await new THREE.TextureLoader().loadAsync('assets/' + j.tex); tex.flipY = false; tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 4; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.needsUpdate = true; }
+  if (j.tex) { tex = await new THREE.TextureLoader().loadAsync('assets/' + j.tex); tex.flipY = false; tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.needsUpdate = true; }
   const g = geo(j.body), p = g.attributes.position.array, s = j.body.s; let mx = 0, mz = [0, 0], my = 0; for (let i = 0; i < p.length; i += 3) { if (p[i + 1] / s < .75) mx = Math.max(mx, Math.abs(p[i] / s)); my = Math.max(my, p[i + 1] / s); mz[0] = Math.min(mz[0], p[i + 2] / s); mz[1] = Math.max(mz[1], p[i + 2] / s); }
   const un = { uTex: { value: tex }, uSc: { value: 1 / s }, uLen: { value: new THREE.Vector2(mz[0], mz[1]) }, uTail: { value: 1 }, uGhost: ghost, uR: { value: j.wheels.reduce((a, w) => w[2] > a[2] ? w : a)[1] } };
   const c = new Inst(g, mat(S.RCAR_V, S.RCAR_F, un, DS2), cap, root, -3), w = new Inst(geo(j.wheel), mat(S.RWHEEL_V, S.RCAR_F, { ...un, uSc: { value: 1 / j.wheel.s } }, DS2), cap * 4, root, -3); const lo = { defines: { LO: 1 }, ...DS2 }; if (j.lod) c.lo = new Inst(geo(j.lod), mat(S.RCAR_V, S.RCAR_F, { ...un, uSc: { value: 1 / j.lod.s } }, lo), 14, root, -2); if (j.lodw) w.lo = new Inst(geo(j.lodw), mat(S.RWHEEL_V, S.RCAR_F, { ...un, uSc: { value: 1 / j.lodw.s } }, lo), 56, root, -2); for (const q of [c.lo, w.lo]) if (q) { q.begin(); q.end(); }

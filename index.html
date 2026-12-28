@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Almost Home"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#040606">
 <link rel="stylesheet" href="css/game.css">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<link rel="modulepreload" href="lib/three.module.min.js"><link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/shaders.js"><link rel="modulepreload" href="js/world.js"><link rel="modulepreload" href="js/track.js"><link rel="modulepreload" href="js/audio.js"><link rel="modulepreload" href="js/flow.js"><link rel="modulepreload" href="js/cars.js"></head><body>
+<link rel="modulepreload" href="lib/three.module.min.js"><link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/shaders.js"><link rel="modulepreload" href="js/world.js"><link rel="modulepreload" href="js/track.js"><link rel="modulepreload" href="js/audio.js"><link rel="modulepreload" href="js/flow.js"><link rel="modulepreload" href="js/cars.js"><link rel="modulepreload" href="js/dragon.js"></head><body>
 <div id="stage">
 <canvas id="c" aria-label="Night drive"></canvas>
 <p id="load">Loading</p>
@@ -17,12 +17,14 @@
   <button id="go">Drive forever</button>
   <button id="run">Score run</button>
   <div id="pick"><button id="cp" aria-label="Previous car">‹</button><span id="cv"></span><button id="cx" aria-label="Next car">›</button></div>
+  <button id="mus">Music: club set</button>
   <button id="fs">Full screen</button>
   <button id="sets">Songs and settings</button>
   <p id="bs"></p>
 </main>
 
 <section id="hud" hidden>
+  <div id="city"><b></b><i></i></div>
   <div id="zone"></div>
   <p id="msg" role="status"></p>
   <div id="top"><b id="score">0</b><span id="pot"></span><span id="trick"></span></div>
@@ -40,7 +42,7 @@
 
 <section id="menu" hidden>
   <div><button id="resume">Keep driving</button><div id="setl"></div><button id="rep" hidden>Send speed report</button><button id="quit">Quit</button><claude-share></claude-share></div>
-  <div><label for="file2">Add your own songs</label><input id="file2" type="file" accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" multiple><p id="sn">Any audio file on this device. The street moves to its beat.</p><ul id="list"></ul><p id="cred"></p></div>
+  <div><label for="file2">Add your own songs</label><input id="file2" type="file" accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" multiple><p id="sn">Any audio file on this device. The street moves to its beat.</p><button id="tap" hidden></button><ul id="list"></ul><p id="cred"></p></div>
 </section>
 
 <section id="full" hidden>
